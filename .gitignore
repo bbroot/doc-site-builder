@@ -1,0 +1,9 @@
+node_modules/
+out/
+output/
+dist/
+release/
+*.log
+_testpath.js
+.DS_Store
+Thumbs.db

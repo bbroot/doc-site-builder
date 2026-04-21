@@ -1,0 +1,109 @@
+{
+  "name": "doc-site-builder",
+  "version": "1.0.0",
+  "description": "本地文档/图书网站生成器 - Electron + Vue3",
+  "main": "./out/main/index.js",
+  "author": "QClaw",
+  "scripts": {
+    "dev": "concurrently -n \"API,VITE\" -c \"blue,green\" \"node server.js\" \"electron-vite dev\"",
+    "dev:web": "concurrently -n \"API,VITE\" -c \"blue,green\" \"node server.js\" \"electron-vite dev --mode web\"",
+    "build": "electron-vite build",
+    "build:server": "npm run build && node server.js &",
+    "start": "electron .",
+    "server": "node server.js",
+    "server:deploy": "HOST=0.0.0.0 PORT=5288 node server.js",
+    "package:win": "npm run build && electron-builder --win",
+    "package:mac": "npm run build && electron-builder --mac",
+    "package:linux": "npm run build && electron-builder --linux",
+    "package:all": "npm run build && electron-builder --win --mac --linux",
+    "preview": "electron-vite preview"
+  },
+  "dependencies": {
+    "@electron-toolkit/utils": "^3.0.0",
+    "@vueuse/core": "^10.7.2",
+    "cors": "^2.8.6",
+    "electron-log": "^5.0.3",
+    "express": "^5.2.1",
+    "highlight.js": "^11.9.0",
+    "marked": "^11.1.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.0.3",
+    "concurrently": "^9.2.1",
+    "electron": "^33.4.11",
+    "electron-builder": "^26.8.1",
+    "electron-vite": "^2.0.0",
+    "typescript": "^5.3.3",
+    "vite": "^5.0.11",
+    "vue": "^3.4.15",
+    "vue-tsc": "^1.8.27"
+  },
+  "build": {
+    "appId": "com.docsite.builder",
+    "productName": "DocSite Builder",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "out/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "${productName}-${version}-win-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    },
+    "portable": {
+      "artifactName": "${productName}-${version}-portable.${ext}"
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        }
+      ],
+      "category": "public.app-category.developer-tools",
+      "artifactName": "${productName}-${version}-mac-${arch}.${ext}"
+    },
+    "linux": {
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "deb",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "category": "Development",
+      "artifactName": "${productName}-${version}-linux-${arch}.${ext}"
+    }
+  }
+}
